@@ -115,7 +115,7 @@ export interface EngineeringExperience {
   media: ExperienceMediaAsset[];
 }
 
-export type RecognitionLevel = 'Global' | 'National' | 'City' | 'University' | 'School';
+export type RecognitionLevel = 'Global' | 'National' | 'Regional' | 'City' | 'University' | 'School';
 
 export interface RecognitionItem {
   year: string;
@@ -983,6 +983,17 @@ const recognitionItems: RecognitionItem[] = [
     scope: 'National Grand Finals competitive tech hackathon',
     evidenceHref: '/images/achievements/rmit-tech-camp/06-second-place-certificate.webp',
     evidenceLabel: 'View certificate',
+  },
+  {
+    year: 'Nov 2026',
+    level: 'Regional',
+    badge: 'Regional Honor',
+    result: 'Top 30 Finalist (109 Regional Teams)',
+    title: 'GDG DevFest Mien Trung 2026 — Mini Hackathon',
+    context: 'DryRoute (Flood-Safe Routing) · System Architecture & AI/Backend · GDG Mien Trung',
+    scope: 'Selected among Top 30 regional finalists out of 109 registered teams across Central Vietnam',
+    evidenceHref: 'https://lnkd.in/p/gfVBZ6Jn',
+    evidenceLabel: 'View post & demo',
   },
   {
     year: 'Mar 2024',

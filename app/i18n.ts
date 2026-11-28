@@ -101,6 +101,16 @@ export const homeCopy: HomeCopy = {
   educationLine: 'Le Quy Don High School for the Gifted · Da Nang, Vietnam',
   programItems: [
     {
+      date: '14 Nov 2026',
+      title: 'Explore Generative AI in Agent Platform (Codelab)',
+      organization: 'GDG DevFest Mien Trung 2026',
+      summary: 'Completed the hands-on generative AI and agent platform Codelab challenge with distinction at GDG DevFest Mien Trung 2026 in Da Nang.',
+      credential: {
+        src: '/images/programs/devfest-2026-genai-agent-codelab.webp',
+        alt: 'Certificate of Appreciation presented to Nguyen Gia Bach for successfully completing the Codelab challenge at Mini Hackathon GDG DevFest Mien Trung 2026 – Learn Beyond Limits.',
+      },
+    },
+    {
       date: '16 Aug 2026',
       title: 'Build with Google · AI Riser Vietnam',
       organization: 'GDG Cloud Da Nang',
