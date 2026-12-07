@@ -48,7 +48,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
             <h4>Leadership Experience</h4>
             <p>Accountability in competitive engineering sprints & robotics challenges</p>
           </div>
-          <ol className="leadership-compact-grid">
+          <ol className="leadership-compact-grid leadership-experience-grid">
             {leadershipItems.map((item) => (
               <LeadershipCard item={item} key={`${item.organization}-${item.role}`} />
             ))}

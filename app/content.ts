@@ -1091,6 +1091,17 @@ const capabilityGroups: CapabilityGroup[] = [
 
 const leadershipActivities: LeadershipActivity[] = [
   {
+    year: 'Nov 2026',
+    category: 'leadership',
+    role: 'Team Lead & Lead Developer',
+    organization: 'NASA Space Apps Challenge 2026',
+    scope: '4-member engineering team (Light of Numbers) · 48-hour sprint',
+    coreWork: 'Led team building FireTrace (FastAPI + Vercel) to harmonize MODIS (1 km) and VIIRS (375 m) fire data; profiled backend pipeline over 16,258 NASA FIRMS records (Central Highlands, 2001–2024) and shipped full-stack release.',
+    metrics: 'Awarded Galactic Problem Solver certificate · Cut live response time from ~35s to ~2–3s with identical outputs.',
+    result: 'Galactic Problem Solver · NASA Space Apps 2026',
+    href: '/images/achievements/nasa-space-apps-2026-certificate.webp',
+  },
+  {
     year: '2026',
     category: 'leadership',
     role: 'Team Lead',
