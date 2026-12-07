@@ -176,7 +176,7 @@ export const notFoundCopy = {
 } as const;
 
 export const metadataCopy = {
-  title: 'Nguyen Gia Bach | Engineering, Physics & Computing',
+  title: 'Gia Bach Nguyen',
   description: 'Engineering portfolio of Nguyen Gia Bach, a high school physics student in Da Nang building embedded hardware, autonomous robots, and scientific web tools.',
   shortDescription: 'Engineering, physics, and software projects from Da Nang, Vietnam.',
   imageAlt: 'Nguyen Gia Bach engineering portfolio preview',
