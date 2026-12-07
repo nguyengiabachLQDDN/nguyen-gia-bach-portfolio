@@ -41,11 +41,11 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
       <h3 className="sr-only" id="leadership-title">Leadership and extracurricular activities</h3>
 
       <div className="leadership-cards-wrapper">
-        {/* Card 1: Technical & Team Leadership */}
+        {/* Card 1: Leadership Experience */}
         <div className="leadership-compact-card">
           <div className="leadership-compact-header">
             <span className="technical-label">Group 01</span>
-            <h4>Technical & Team Leadership</h4>
+            <h4>Leadership Experience</h4>
             <p>Accountability in competitive engineering sprints & robotics challenges</p>
           </div>
           <ol className="leadership-compact-grid">
