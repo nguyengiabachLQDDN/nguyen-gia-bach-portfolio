@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { MediaAsset } from '../content';
 
-function ProjectImage({ asset, sizes, priority = false }: { asset: MediaAsset & { src: string }; sizes: string; priority?: boolean }) {
+function ProjectImage({ asset, sizes }: { asset: MediaAsset & { src: string }; sizes: string }) {
   return (
     <figure>
       <div className="project-mosaic-image">
@@ -9,8 +9,7 @@ function ProjectImage({ asset, sizes, priority = false }: { asset: MediaAsset & 
           src={asset.src}
           alt={asset.alt}
           fill
-          preload={priority}
-          loading={priority ? undefined : 'lazy'}
+          loading="lazy"
           sizes={sizes}
           style={{ objectFit: asset.objectFit ?? 'cover', objectPosition: asset.objectPosition ?? 'center' }}
         />
@@ -36,7 +35,7 @@ export default function ProjectMediaMosaic({
   return (
     <div className="project-mosaic" aria-label="eSight project evidence">
       <div className="project-mosaic-primary">
-        <ProjectImage asset={primary} sizes="(max-width: 820px) 100vw, 42vw" priority />
+        <ProjectImage asset={primary} sizes="(max-width: 1024px) 100vw, 44vw" />
       </div>
       {supporting.length ? (
         <div className="project-mosaic-supporting">

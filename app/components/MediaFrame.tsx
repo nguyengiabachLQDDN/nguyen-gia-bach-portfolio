@@ -42,7 +42,7 @@ export default function MediaFrame({
               objectPosition: asset.objectPosition,
               objectFit: asset.objectFit,
             }}
-            sizes={ratio === 'compact' ? '120px' : ratio === 'portrait' ? '(max-width: 760px) calc(100vw - 72px), 340px' : ratio === 'gallery' ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 1023px) 100vw, 34vw'}
+            sizes={ratio === 'compact' ? '120px' : ratio === 'portrait' ? '(max-width: 760px) calc(100vw - 72px), 340px' : ratio === 'gallery' ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 1023px) 100vw, min(1180px, 94vw)'}
           />
         ) : (
           <div className="media-placeholder" role="img" aria-label={asset.alt}>

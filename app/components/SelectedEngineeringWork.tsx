@@ -27,9 +27,9 @@ function ExternalLinks({ project }: { project: Project }) {
   const links = project.links.filter((link) => link.cardRole === 'primary' || link.cardRole === 'secondary');
   return (
     <div className="work-links">
-      <Link href={`/projects/${project.slug}`}>Case study <span>↗</span></Link>
+      <Link href={`/projects/${project.slug}`}>Case study</Link>
       {links.map((link) => (
-        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} <span>↗</span></a>
+        <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
       ))}
     </div>
   );
@@ -37,16 +37,16 @@ function ExternalLinks({ project }: { project: Project }) {
 
 function SupportingProjectCard({ project }: { project: Project }) {
   return (
-    <article className="supporting-compact-card" data-reveal>
+    <article className="supporting-compact-card">
       <div className="supporting-card-media">
-        <ProjectImage project={project} sizes="(max-width: 860px) 100vw, 50vw" />
+        <ProjectImage project={project} sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
       <div className="supporting-card-content">
         <div className="work-meta">
           <span className="project-role-badge">{project.role}</span>
           <span className="project-status-tag">{project.status}</span>
         </div>
-        <h4 className="supporting-card-title">{project.title}</h4>
+        <h3 className="supporting-card-title">{project.title}</h3>
         <p className="supporting-card-summary">{project.summary}</p>
         <div className="project-ownership-callout">
           <strong>My Ownership:</strong> <span>{project.formula.personalOwnership}</span>
@@ -66,9 +66,9 @@ export default function SelectedEngineeringWork({ projects }: { projects: Projec
   const [jwst, ...supporting] = projects;
 
   return (
-    <section className="section selected-work-section" id="projects" aria-labelledby="selected-work-title" data-reveal>
+    <div className="selected-work-stack" id="projects">
       {jwst ? (
-        <article className="jwst-compact-card" data-reveal>
+        <article className="jwst-compact-card jwst-observatory-card" aria-labelledby="selected-work-title">
           <div className="jwst-compact-grid">
             <div className="jwst-media-column">
               <div className="jwst-badge-row">
@@ -76,7 +76,7 @@ export default function SelectedEngineeringWork({ projects }: { projects: Projec
                 <span className="flagship-status-tag">{jwst.status} · Global Nominee</span>
               </div>
               <div className="jwst-image-frame">
-                <ProjectImage project={jwst} sizes="(max-width: 900px) 100vw, 50vw" />
+                <ProjectImage project={jwst} sizes="(max-width: 1024px) 100vw, 46vw" />
               </div>
               <div className="jwst-actions">
                 <ExternalLinks project={jwst} />
@@ -120,6 +120,6 @@ export default function SelectedEngineeringWork({ projects }: { projects: Projec
       <div className="supporting-compact-grid">
         {supporting.map((project) => <SupportingProjectCard key={project.slug} project={project} />)}
       </div>
-    </section>
+    </div>
   );
 }

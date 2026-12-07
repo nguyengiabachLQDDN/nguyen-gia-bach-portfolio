@@ -23,7 +23,7 @@ const ibmPlexMono = localFont({
 export const metadata: Metadata = getRootMetadata();
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#f2f0ea',
+  themeColor: '#f6f7f9',
 };
 
 export default function RootLayout({

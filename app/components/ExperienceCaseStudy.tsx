@@ -7,13 +7,12 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
   const remainingPhotos = experience.media.slice(2);
 
   return (
-    <section className="section experience-section" id="experience" aria-labelledby="experience-title" data-reveal>
+    <section className="section experience-section" id="experience" aria-labelledby="experience-title">
       <SectionHeader
-        index="04"
         label="Engineering experience"
         title="Field Engineering Intern: IoT telemetry & municipal infrastructure."
+        headingId="experience-title"
       />
-      <h3 className="sr-only" id="experience-title">Engineering experience — {experience.company}</h3>
 
       <div className="experience-compact-card">
         {/* Left Column: Organization, Context & Visual Proof */}
@@ -24,7 +23,7 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
           </div>
 
           <div className="experience-org-info">
-            <h4 className="experience-company-name">{experience.company}</h4>
+            <h3 className="experience-company-name">{experience.company}</h3>
             <p className="experience-role-title">{experience.role}</p>
           </div>
 
@@ -40,12 +39,12 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
               <div className="experience-photo-pair">
                 {featuredPhotos.map((photo, index) => (
                   <figure className="experience-compact-photo" key={photo.src}>
-                    <div className="experience-compact-frame">
+                    <div className="experience-compact-frame experience-compact-frame--landscape">
                       <Image
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(max-width: 860px) 100vw, 240px"
+                        sizes="(max-width: 560px) 100vw, (max-width: 1024px) 46vw, 260px"
                         style={{ objectFit: 'cover', objectPosition: 'center' }}
                       />
                     </div>
@@ -60,17 +59,18 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
               {remainingPhotos.length > 0 ? (
                 <details className="experience-more-photos">
                   <summary>
-                    View additional site documentation (+{remainingPhotos.length}) <span>+</span>
+                    <span>View additional site documentation (+{remainingPhotos.length})</span>
+                    <span className="toggle-symbol" aria-hidden="true">+</span>
                   </summary>
-                  <div className="experience-photo-pair" style={{ marginTop: '12px' }}>
+                  <div className="experience-photo-pair experience-photo-pair--more">
                     {remainingPhotos.map((photo, index) => (
                       <figure className="experience-compact-photo" key={photo.src}>
-                        <div className="experience-compact-frame">
+                        <div className="experience-compact-frame experience-compact-frame--portrait">
                           <Image
                             src={photo.src}
                             alt={photo.alt}
                             fill
-                            sizes="(max-width: 860px) 100vw, 240px"
+                            sizes="(max-width: 560px) 100vw, (max-width: 1024px) 46vw, 260px"
                             style={{ objectFit: 'cover', objectPosition: 'center' }}
                           />
                         </div>
@@ -104,7 +104,7 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
           </div>
 
           <div className="experience-content-block">
-            <h5>Key Responsibilities</h5>
+            <h4>Key Responsibilities</h4>
             <ul className="experience-checklist">
               {experience.keyResponsibilities.map((item) => (
                 <li key={item}>{item}</li>
@@ -113,7 +113,7 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
           </div>
 
           <div className="experience-content-block">
-            <h5>Competencies & Field Skills</h5>
+            <h4>Competencies & Field Skills</h4>
             <ul className="experience-tags-list">
               {experience.skillsLearned.map((item) => (
                 <li key={item}>{item}</li>
@@ -122,7 +122,7 @@ export default function ExperienceCaseStudy({ experience }: { experience: Engine
           </div>
 
           <div className="experience-outcomes-compact">
-            <h5>Verified Outcomes</h5>
+            <h4>Verified Outcomes</h4>
             <ul>
               {experience.concreteOutcomes.map((item) => (
                 <li key={item}>

@@ -929,32 +929,32 @@ const engineeringExperience: EngineeringExperience = {
   ],
   media: [
     {
-      src: '/images/experience/ensure-internship-01.jpg',
+      src: '/images/experience/ensure-internship-01.webp',
       alt: 'Field site inspection and equipment deployment in Da Nang.',
       caption: 'Field site survey — assessing equipment deployment locations and environmental conditions.',
     },
     {
-      src: '/images/experience/ensure-internship-02.jpg',
+      src: '/images/experience/ensure-internship-02.webp',
       alt: 'Engineering supervision and equipment checking.',
       caption: 'Technical supervision — validating installation blueprints and field hardware connections.',
     },
     {
-      src: '/images/experience/ensure-internship-03.jpg',
+      src: '/images/experience/ensure-internship-03.webp',
       alt: 'On-site installation and hardware calibration.',
       caption: 'Hardware calibration — inspecting telemetry sensor units before field activation.',
     },
     {
-      src: '/images/experience/ensure-internship-04.jpg',
+      src: '/images/experience/ensure-internship-04.webp',
       alt: 'Gia Bach during field operations in the ENSURE Da Nang project.',
       caption: 'Field operations — assisting lead engineers with on-site equipment verification.',
     },
     {
-      src: '/images/experience/ensure-internship-05.jpg',
+      src: '/images/experience/ensure-internship-05.webp',
       alt: 'Sensor assembly and wiring check at deployment site.',
       caption: 'Telemetry setup — verifying signal lines and power cabling for continuous operation.',
     },
     {
-      src: '/images/experience/ensure-internship-06.jpg',
+      src: '/images/experience/ensure-internship-06.webp',
       alt: 'Documenting site records and equipment checklist.',
       caption: 'Acceptance records — compiling deployment checklists for technical handover.',
     },

@@ -18,7 +18,7 @@ function LeadershipCard({ item }: { item: LeadershipActivity }) {
       </div>
       {item.href ? (
         <a className="leadership-evidence-link" href={item.href} target="_blank" rel="noreferrer" aria-label={`View evidence for ${item.organization}`}>
-          Evidence ↗
+          Evidence <span aria-hidden="true">↗</span>
         </a>
       ) : null}
     </li>
@@ -31,21 +31,19 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
   const standardCommunity = items.filter((item) => item.category === 'extracurricular' && !item.featured);
 
   return (
-    <section className="section leadership-section" id="leadership" aria-labelledby="leadership-title" data-reveal>
+    <section className="section leadership-section" id="leadership" aria-labelledby="leadership-title">
       <SectionHeader
-        index="03"
         label="Leadership & extracurricular activities"
         title="Technical leadership and community stewardship."
         description="Structured by: Role — Scope/Target — Key Responsibilities — Quantified Impact & Metrics."
+        headingId="leadership-title"
       />
-      <h3 className="sr-only" id="leadership-title">Leadership and extracurricular activities</h3>
 
       <div className="leadership-cards-wrapper">
-        {/* Card 1: Leadership Experience */}
-        <div className="leadership-compact-card">
+        {/* Leadership Experience */}
+        <div className="leadership-group">
           <div className="leadership-compact-header">
-            <span className="technical-label">Group 01</span>
-            <h4>Leadership Experience</h4>
+            <h3>Leadership Experience</h3>
             <p>Accountability in competitive engineering sprints & robotics challenges</p>
           </div>
           <ol className="leadership-compact-grid leadership-experience-grid">
@@ -55,11 +53,10 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
           </ol>
         </div>
 
-        {/* Card 2: Community Service */}
-        <div className="leadership-compact-card">
+        {/* Community Service */}
+        <div className="leadership-group">
           <div className="leadership-compact-header">
-            <span className="technical-label">Group 02</span>
-            <h4>Community Service</h4>
+            <h3>Community Service</h3>
             <p>Social responsibility, student mentorship, and charitable stewardship</p>
           </div>
 
@@ -102,7 +99,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
                       rel="noreferrer"
                       aria-label={`View evidence for ${featuredCommunity.organization}`}
                     >
-                      Evidence ↗
+                      Evidence <span aria-hidden="true">↗</span>
                     </a>
                   ) : null}
                 </div>
@@ -112,7 +109,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
 
           {/* Other Community Activities */}
           {standardCommunity.length > 0 ? (
-            <ol className="leadership-compact-grid">
+            <ol className="leadership-compact-grid leadership-community-grid">
               {standardCommunity.map((item) => (
                 <LeadershipCard item={item} key={`${item.organization}-${item.role}`} />
               ))}
