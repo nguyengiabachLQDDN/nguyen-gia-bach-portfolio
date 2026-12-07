@@ -4,10 +4,10 @@ import MediaFrame from './MediaFrame';
 import SiteHeader from './SiteHeader';
 
 const architecture = [
-  ['01', 'Sense', 'Ultrasonic distance sensing and computer vision'],
-  ['02', 'Interpret', 'Arduino-based control logic evaluates distance and risk'],
-  ['03', 'Decide', 'The system maps changing risk to warning levels'],
-  ['04', 'Communicate', 'Graduated buzzer patterns provide immediate feedback'],
+  ['01', 'Sense', 'Dual HC-SR04 ultrasonic sensors and ESP32-CAM JPEG capture'],
+  ['02', 'Transfer', 'Framed JPEG bytes sent over UART at 921,600 baud'],
+  ['03', 'Classify', 'ESP32-S3 runs 8-bit Edge Impulse MobileNetV2 and distance checks'],
+  ['04', 'Alert', 'ERM coin vibration motor scales PWM intensity inversely with range'],
 ] as const;
 
 export default function ESightCaseStudy({ project, nextProject }: { project: Project; nextProject: Project }) {
@@ -18,14 +18,15 @@ export default function ESightCaseStudy({ project, nextProject }: { project: Pro
       <SiteHeader />
       <article className="case-study esight-case">
         <header className="case-hero hero-enter">
-          <div className="case-breadcrumb"><Link href="/#work">Flagship project</Link><span>/</span><span>eSight</span></div>
-          <p className="eyebrow">Independent engineering project · {project.status}</p>
-          <h1>eSight</h1>
+          <div className="case-breadcrumb"><Link href="/#work">Projects</Link><span>/</span><span>eSight Smart Cane</span></div>
+          <p className="eyebrow">Hardware prototype · {project.date}</p>
+          <h1>eSight Smart Cane</h1>
           <p className="case-deck">{project.summary}</p>
           <dl className="case-facts">
             <div><dt>Role</dt><dd>{project.role}</dd></div>
-            <div><dt>System</dt><dd>Assistive smart cane</dd></div>
-            <div><dt>Current stage</dt><dd>Working prototype · ongoing refinement</dd></div>
+            <div><dt>System</dt><dd>Dual-ESP32 smart cane</dd></div>
+            <div><dt>Timeline</dt><dd>{project.date}</dd></div>
+            <div><dt>Stage</dt><dd>Breadboard prototype</dd></div>
           </dl>
         </header>
 
@@ -36,7 +37,7 @@ export default function ESightCaseStudy({ project, nextProject }: { project: Pro
         <section className="design-document-section">
           <p className="section-index">00 / Overview</p>
           <div className="design-document-copy">
-            <h2>Assistive feedback as an engineering system.</h2>
+            <h2>Dual-board sensing and haptic alert pipeline.</h2>
             <p>{project.approach}</p>
           </div>
         </section>
@@ -48,9 +49,9 @@ export default function ESightCaseStudy({ project, nextProject }: { project: Pro
             <div>
               <h3>Design priorities</h3>
               <ul>
-                <li>Detect nearby obstacles early enough to support safer navigation.</li>
-                <li>Make urgency understandable through changing feedback patterns.</li>
-                <li>Keep the system quiet when the path is safe.</li>
+                <li>Detect low (&lt; 40 cm) and overhead (&lt; 70 cm) obstacles without expensive cameras.</li>
+                <li>Stagger ultrasonic triggers by 50 ms to avoid echoing interference in real hallways.</li>
+                <li>Deliver discreet distance-scaled PWM vibration that street noise cannot drown out.</li>
               </ul>
             </div>
           </div>
@@ -100,8 +101,18 @@ export default function ESightCaseStudy({ project, nextProject }: { project: Pro
         <section className="design-document-section">
           <p className="section-index">06 / Current evidence</p>
           <div className="design-document-copy outcome-layout">
-            <div><h2>Current result</h2><ul className="outcome-list">{project.outcomes.map((item) => <li key={item}>{item}</li>)}</ul></div>
-            <aside><p className="technical-label">Next development cycle</p><p>Continue testing and refining how sensing, control logic, and feedback behave together in realistic navigation contexts.</p></aside>
+            <div><h2>Outcomes</h2><ul className="outcome-list">{project.outcomes.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <aside><p className="technical-label">Next development cycle</p><p>The current prototype is assembled on a breadboard, and its split ABS protective housing (central control pod plus compact lower sensor pod) is still a design concept. Next steps are transferring onto a soldered PCB with a compact 3D-printed shell, optimizing battery draw, collecting a larger outdoor dataset, and running safety-checked field trials with visually impaired volunteers.</p></aside>
+          </div>
+        </section>
+
+        <section className="design-document-section">
+          <p className="section-index">07 / Takeaway</p>
+          <div className="design-document-copy">
+            <div className="lesson-card">
+              <p className="kicker">What I learned</p>
+              <p>{project.lessons}</p>
+            </div>
           </div>
         </section>
 

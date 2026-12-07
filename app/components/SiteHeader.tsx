@@ -76,7 +76,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
   return (
     <header className="site-header">
       <nav aria-label="Primary navigation">
-        <Link className="site-brand" href="/#top" aria-label="Nguyen Gia Bach — home" onClick={() => setMenuOpen(false)}>
+        <Link className="site-brand" href="/#top" aria-label="Nguyen Gia Bach, home" onClick={() => setMenuOpen(false)}>
           Bach Nguyen
         </Link>
         <div className="site-nav-links">

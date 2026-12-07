@@ -39,7 +39,7 @@ export function getRootMetadata(): Metadata {
 }
 
 export function getProjectMetadata(project: Project): Metadata {
-  const title = `${project.title} — Nguyen Gia Bach`;
+  const title = `${project.title} | Nguyen Gia Bach`;
   const path = projectPath(project.slug);
   const image = project.cover.src ? `${SITE_ORIGIN}${project.cover.src}` : undefined;
   return {

@@ -37,8 +37,8 @@ export default function RecognitionList({
   return (
     <section className="section honors-section" id="honors" aria-labelledby="honors-title">
       <SectionHeader
-        label="Academic honors & awards"
-        title="Distinctions, competitions, and verified honors."
+        label="Honors & awards"
+        title="Competition results and academic awards."
         headingId="honors-title"
       />
 
@@ -52,7 +52,7 @@ export default function RecognitionList({
         {additionalItems.length ? (
           <details className="honors-additional-details">
             <summary>
-              <span>Additional academic distinctions (+{additionalItems.length})</span>
+              <span>More school awards (+{additionalItems.length})</span>
               <span className="toggle-symbol" aria-hidden="true">+</span>
             </summary>
             <ol className="honors-compact-list">

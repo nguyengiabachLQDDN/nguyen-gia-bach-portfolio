@@ -3,10 +3,10 @@ import type { Project } from '../content';
 import ProjectMediaMosaic from './ProjectMediaMosaic';
 
 const systemFlow = [
-  ['Sense', 'Ultrasonic distance sensing and computer vision'],
-  ['Interpret', 'Arduino-based control logic evaluates distance and risk'],
-  ['Decide', 'The system maps changing risk to a warning level'],
-  ['Communicate', 'Graduated buzzer patterns provide immediate feedback'],
+  ['Sense', 'Dual HC-SR04 ultrasonic sensors + ESP32-CAM QVGA capture'],
+  ['Transfer', 'Framed JPEG bytes sent over UART (921,600 baud)'],
+  ['Classify', 'ESP32-S3 runs Edge Impulse MobileNetV2 + checks distances'],
+  ['Alert', 'ERM coin vibration motor scales PWM intensity inversely with range'],
 ] as const;
 
 export default function FlagshipProject({ project }: { project: Project }) {
@@ -22,13 +22,13 @@ export default function FlagshipProject({ project }: { project: Project }) {
         {/* Left Column: Media & Quick links */}
         <div className="flagship-compact-media">
           <div className="flagship-badge-row">
-            <span className="flagship-primary-tag">Flagship Build</span>
+            <span className="flagship-primary-tag">{project.label}</span>
             <span className="flagship-status-tag">{statusLabel}</span>
           </div>
           <ProjectMediaMosaic cover={project.cover} gallery={project.gallery} />
           <div className="flagship-action-links">
             <Link className="button button-primary" href={`/projects/${project.slug}`}>
-              Explore Case Study
+              Read case study
             </Link>
             {external ? (
               <a className="button button-secondary" href={external.href} target="_blank" rel="noreferrer">
@@ -41,32 +41,32 @@ export default function FlagshipProject({ project }: { project: Project }) {
         {/* Right Column: Dossier & Engineering flow */}
         <div className="flagship-compact-details">
           <div className="flagship-overview-block">
-            <p className="technical-label">{project.label}</p>
-            <h3 className="flagship-card-title" id="flagship-title">{project.title}: Assistive Hardware Prototype</h3>
+            <p className="technical-label">{project.role}</p>
+            <h3 className="flagship-card-title" id="flagship-title">{project.title}</h3>
             <p className="flagship-lead-summary">{project.summary}</p>
           </div>
 
           <dl className="flagship-dossier-compact">
             <div>
-              <dt>Problem & Purpose</dt>
+              <dt>Problem</dt>
               <dd>{project.formula.problem}</dd>
             </div>
             <div>
-              <dt>Product & Features</dt>
+              <dt>Hardware approach</dt>
               <dd>{project.formula.product}</dd>
             </div>
             <div>
-              <dt>Results & Application</dt>
+              <dt>Result & status</dt>
               <dd>{project.formula.application}</dd>
             </div>
             <div className="flagship-ownership-row">
-              <dt>Direct Ownership</dt>
+              <dt>My role</dt>
               <dd>{project.formula.personalOwnership}</dd>
             </div>
           </dl>
 
           <div className="flagship-flow-compact">
-            <p className="technical-label">Signal Path & Control Flow</p>
+            <p className="technical-label">Signal path</p>
             <div className="flagship-flow-steps">
               {systemFlow.map(([label, value], index) => (
                 <div className="flagship-flow-pill" key={label}>

@@ -21,10 +21,10 @@ import SelectedEngineeringWork from './SelectedEngineeringWork';
 import SiteHeader from './SiteHeader';
 
 const proofPoints = [
-  { label: 'NASA Space Apps', value: 'Global Nominee (Top 10%)', href: '#honors' },
-  { label: 'RMIT Tech Camp', value: 'National Second Place', href: '#honors' },
-  { label: 'eSight Cane', value: 'Assistive hardware prototype', href: '#work' },
-  { label: 'Engineering internship', value: 'D&D · ENSURE Da Nang', href: '#experience' },
+  { label: 'NASA Space Apps 2025', value: 'Global Nominee (top 10%)', href: '#honors' },
+  { label: 'RMIT Tech Camp 2026', value: 'National 2nd Place', href: '#honors' },
+  { label: 'GDG DevFest 2026', value: 'Top 30 / 109 regional teams', href: '#honors' },
+  { label: 'D&D Internship', value: 'Technical consulting, ENSURE Da Nang', href: '#experience' },
 ] as const;
 
 export default function HomePage() {
@@ -45,13 +45,13 @@ export default function HomePage() {
         <div className="hero-shell">
           <div className="hero-identity-main">
             <div className="hero-copy hero-enter">
-              <p className="eyebrow">Engineering portfolio · Da Nang, Vietnam</p>
+              <p className="eyebrow">Da Nang, Vietnam</p>
               <h1 id="hero-title">Nguyen Gia Bach</h1>
-              <p className="hero-discipline">Engineering <span aria-hidden="true">/</span> Physics <span aria-hidden="true">/</span> Computing</p>
-              <p className="hero-statement">Building physical and computational systems through sensing, robotics, and scientific computing.</p>
+              <p className="hero-discipline">Physics student aiming for electrical and aerospace engineering</p>
+              <p className="hero-statement">I build embedded hardware prototypes, autonomous robots, and Python web tools for real scientific datasets. I am currently a Grade 12 student in the Specialized Physics cohort at Le Quy Don High School for the Gifted, graduating in May 2027.</p>
               <div className="hero-actions">
-                <Link className="button button-primary" href="#honors">Academic Honors</Link>
-                <Link className="button button-secondary" href="#work">Explore Projects</Link>
+                <Link className="button button-primary" href="#work">View projects</Link>
+                <Link className="button button-secondary" href="#honors">Competition honors</Link>
                 <a className="text-link" href="https://github.com/nguyengiabachLQDDN" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 <a className="text-link" href="https://www.linkedin.com/in/nguyengiabach/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               </div>
@@ -62,13 +62,14 @@ export default function HomePage() {
                 <Image src={homeIntro.image.src} alt={homeIntro.image.alt} fill preload sizes="(max-width: 768px) 180px, 260px" />
               </div>
               <dl className="hero-profile-meta">
-                <div><dt>School</dt><dd>Le Quy Don High School for the Gifted</dd></div>
-                <div><dt>Direction</dt><dd>Aerospace & electrical engineering</dd></div>
+                <div><dt>School</dt><dd>Le Quy Don High School for the Gifted (Class 12A4)</dd></div>
+                <div><dt>Track</dt><dd>Electrical & aerospace engineering</dd></div>
+                <div><dt>Expected graduation</dt><dd>May 2027</dd></div>
               </dl>
             </aside>
           </div>
 
-          <nav className="hero-proof-strip" aria-label="Portfolio highlights">
+          <nav className="hero-proof-strip" aria-label="Key milestones">
             {proofPoints.map((item) => (
               <a href={item.href} key={item.label}>
                 <strong>{item.label}</strong>
@@ -85,8 +86,8 @@ export default function HomePage() {
       {/* Featured Engineering Projects */}
       <section className="section projects-section" id="work" aria-labelledby="projects-title">
         <SectionHeader
-          label="Featured engineering projects"
-          title="Hardware prototypes and scientific computing."
+          label="Selected projects"
+          title="Hardware prototypes and scientific web tools."
           headingId="projects-title"
         />
         <div className="projects-stack">
@@ -107,9 +108,9 @@ export default function HomePage() {
       <footer className="section footer-section" id="contact">
         <div className="contact-compact-card">
           <div className="contact-header">
-            <span className="contact-index">Contact & collaboration</span>
-            <h2 className="contact-title">Let’s discuss engineering, research, or a technical collaboration.</h2>
-            <p className="contact-desc">Open for research partnerships, technical internships, and aerospace/robotics initiatives.</p>
+            <span className="contact-index">Contact</span>
+            <h2 className="contact-title">Get in touch.</h2>
+            <p className="contact-desc">Open to undergraduate research opportunities, technical internships, and hardware or software collaborations.</p>
           </div>
           <div className="contact-channels-grid">
             <a className="contact-channel-item" href="mailto:gbachnguyen@gmail.com">
@@ -119,7 +120,7 @@ export default function HomePage() {
             </a>
             <a className="contact-channel-item" href="tel:+84795551811">
               <span className="channel-label">Phone</span>
-              <strong className="channel-value">0795 551 811</strong>
+              <strong className="channel-value">+84 795 551 811</strong>
               <span className="channel-arrow" aria-hidden="true">↗</span>
             </a>
             <a className="contact-channel-item" href="https://github.com/nguyengiabachLQDDN" target="_blank" rel="noreferrer">

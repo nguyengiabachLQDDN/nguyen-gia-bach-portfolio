@@ -13,12 +13,12 @@ function LeadershipCard({ item }: { item: LeadershipActivity }) {
       </div>
       <p className="leadership-work">{item.coreWork}</p>
       <div className="leadership-impact">
-        <span className="leadership-metric-badge">Metric & Impact</span>
+        <span className="leadership-metric-badge">Outcome</span>
         <p><strong>{item.metrics}</strong></p>
       </div>
       {item.href ? (
         <a className="leadership-evidence-link" href={item.href} target="_blank" rel="noreferrer" aria-label={`View evidence for ${item.organization}`}>
-          Evidence <span aria-hidden="true">↗</span>
+          {item.evidenceLabel ?? 'View evidence'} <span aria-hidden="true">↗</span>
         </a>
       ) : null}
     </li>
@@ -33,9 +33,8 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
   return (
     <section className="section leadership-section" id="leadership" aria-labelledby="leadership-title">
       <SectionHeader
-        label="Leadership & extracurricular activities"
-        title="Technical leadership and community stewardship."
-        description="Structured by: Role — Scope/Target — Key Responsibilities — Quantified Impact & Metrics."
+        label="Leadership & community"
+        title="Team leadership and community work."
         headingId="leadership-title"
       />
 
@@ -44,7 +43,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
         <div className="leadership-group">
           <div className="leadership-compact-header">
             <h3>Leadership Experience</h3>
-            <p>Accountability in competitive engineering sprints & robotics challenges</p>
+            <p>Leading student teams in timed hackathons, robotics trials, and school physics labs.</p>
           </div>
           <ol className="leadership-compact-grid leadership-experience-grid">
             {leadershipItems.map((item) => (
@@ -57,7 +56,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
         <div className="leadership-group">
           <div className="leadership-compact-header">
             <h3>Community Service</h3>
-            <p>Social responsibility, student mentorship, and charitable stewardship</p>
+            <p>Outreach and fundraising in Da Nang and neighboring highland schools.</p>
           </div>
 
           {/* Featured Large Technical Card with Carousel */}
@@ -67,8 +66,8 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
                 {/* Left Column: Carousel Viewer */}
                 <div className="community-carousel-column">
                   <div className="carousel-column-header">
-                    <span className="technical-label">Field Documentation</span>
-                    <span className="carousel-photo-count">{featuredCommunity.images?.length || 0} Photographs</span>
+                    <span className="technical-label">Field photos</span>
+                    <span className="carousel-photo-count">{featuredCommunity.images?.length || 0} photos</span>
                   </div>
                   {featuredCommunity.images && featuredCommunity.images.length > 0 ? (
                     <CommunityCarousel
@@ -88,7 +87,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
                   </div>
                   <p className="leadership-work">{featuredCommunity.coreWork}</p>
                   <div className="leadership-impact">
-                    <span className="leadership-metric-badge">Metric & Impact</span>
+                    <span className="leadership-metric-badge">Outcome</span>
                     <p><strong>{featuredCommunity.metrics}</strong></p>
                   </div>
                   {featuredCommunity.href ? (
@@ -99,7 +98,7 @@ export default function LeadershipList({ items }: { items: LeadershipActivity[] 
                       rel="noreferrer"
                       aria-label={`View evidence for ${featuredCommunity.organization}`}
                     >
-                      Evidence <span aria-hidden="true">↗</span>
+                      {featuredCommunity.evidenceLabel ?? 'View post'} <span aria-hidden="true">↗</span>
                     </a>
                   ) : null}
                 </div>
