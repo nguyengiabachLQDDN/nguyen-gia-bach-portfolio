@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import '../globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import { getPersonJsonLd, getRootMetadata } from '../metadata';
 
 const instrumentSans = localFont({
@@ -35,6 +36,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${instrumentSans.variable} ${ibmPlexMono.variable}`}>
         {children}
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
