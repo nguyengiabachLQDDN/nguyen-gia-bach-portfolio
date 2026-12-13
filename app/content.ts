@@ -688,7 +688,7 @@ const additionalRecognitionItems: RecognitionItem[] = [
     level: 'School',
     badge: 'School',
     title: 'School Physics Olympiad',
-    context: 'Grade 10 Physics, Le Quy Don High School for the Gifted',
+    context: 'Grade 11 Physics, Le Quy Don High School for the Gifted',
     scope: 'Internal gifted-school selection contest',
     result: 'Honorable Mention',
     evidenceHref: '/images/achievements/school-physics-honorable-mention.webp',
